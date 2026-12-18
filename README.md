@@ -52,7 +52,7 @@ aws:
   secret_access_key: "YOUR_AWS_SECRET_ACCESS_KEY"
   bucket:
     name: "ceph-tesla"
-    host: "rook-ceph-rgw-my-store.rook-ceph.svc.cluster.local"
+    host: "s3.example.internal"
     port: 80
     protocol: "http"
     region: "us-east-1"
@@ -167,7 +167,7 @@ go run main.go -config examples/config.yaml
 # Set environment variables for AWS integration
 export AWS_ACCESS_KEY_ID=your_access_key_id
 export AWS_SECRET_ACCESS_KEY=your_secret_access_key
-export AWS_BUCKET_HOST=rook-ceph-rgw-my-store.rook-ceph.svc.cluster.local
+export AWS_BUCKET_HOST=s3.example.internal
 export AWS_BUCKET_NAME=ceph-tesla
 export AWS_BUCKET_PORT=80
 export AWS_BUCKET_PROTOCOL=http
