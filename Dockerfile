@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1
 
-FROM golang:1.22.5-bullseye AS build
+FROM golang:1.22.5-bookworm AS build
 
 # Install build dependencies and librdkafka dependencies
 RUN apt-get update && apt-get install -y \
@@ -33,13 +33,13 @@ COPY . .
 RUN go build -tags dynamic -o /go/bin/fleet-telemetry-consumer
 
 # Use a minimal base image
-FROM debian:bullseye-slim
+FROM debian:bookworm-slim
 
 WORKDIR /
 
 # Install runtime dependencies
 RUN apt-get update && apt-get install -y \
-    libssl1.1 \
+    libssl3 \
     libsasl2-2 \
     libzstd1 \
     liblz4-1 \
